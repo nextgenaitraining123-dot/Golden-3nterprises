@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golden Enterprises | Party Decoration Items</title>
+  <meta name="description" content="Golden Enterprises sells balloons, backdrops, lights, banners and table decor for birthdays, weddings, baby showers and celebrations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+/* Golden Enterprises - style.css */
+:root {
+  --plum: #2b1238;
+  --plum-soft: #4a2560;
+  --gold: #d4a017;
+  --gold-light: #f2c94c;
+  --rose: #f4a3b8;
+  --paper: #fbf9ff;
+  --text: #2a2133;
+  --muted: #6a5f75;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--paper);
+  line-height: 1.65;
+}
+h1, h2, h3, .logo { font-family: "Fraunces", Georgia, serif; line-height: 1.15; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 6vw;
+  background: var(--plum);
+  color: #fff;
+}
+.logo { font-size: 1.4rem; font-weight: 800; text-decoration: none; color: #fff; }
+.logo span { color: var(--gold-light); }
+.site-header nav { display: flex; align-items: center; gap: 26px; }
+.site-header nav a { text-decoration: none; font-weight: 600; }
+.site-header nav a:not(.btn):hover { color: var(--gold-light); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--plum);
+  font-weight: 700;
+  padding: 13px 26px;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: background .2s, color .2s;
+}
+.btn:hover { background: var(--gold-light); border-color: var(--gold-light); }
+.btn-small { padding: 8px 18px; }
+.btn-outline { background: transparent; color: #fff; border-color: #fff; }
+.btn-outline:hover { background: #fff; color: var(--plum); border-color: #fff; }
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 40px;
+  padding: 80px 6vw;
+  background: linear-gradient(135deg, var(--plum) 0%, var(--plum-soft) 100%);
+  color: #fff;
+  overflow: hidden;
+}
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; margin-bottom: 20px; }
+.hero p { max-width: 52ch; font-size: 1.1rem; color: #e6dcee; margin-bottom: 32px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* Balloon cluster (the one memorable element) */
+.hero-art { position: relative; height: 380px; }
+.balloon {
+  position: absolute;
+  width: 120px; height: 150px;
+  border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
+  box-shadow: inset -14px -14px 0 rgba(0,0,0,.12), inset 12px 14px 0 rgba(255,255,255,.28);
+  animation: float 6s ease-in-out infinite;
+}
+.balloon::after {
+  content: ""; position: absolute; left: 50%; top: 100%;
+  width: 2px; height: 90px; background: rgba(255,255,255,.4);
+}
+.b1 { background: var(--gold);       left: 8%;  top: 40px;  }
+.b2 { background: var(--rose);       left: 38%; top: 0;     width: 140px; height: 174px; animation-delay: -1s; }
+.b3 { background: #fff;              left: 68%; top: 50px;  animation-delay: -2s; }
+.b4 { background: var(--gold-light); left: 22%; top: 190px; width: 100px; height: 126px; animation-delay: -3s; }
+.b5 { background: #b98ad6;           left: 55%; top: 200px; width: 100px; height: 126px; animation-delay: -4s; }
+.b6 { background: var(--rose);       left: 80%; top: 210px; width: 80px;  height: 100px; animation-delay: -5s; }
+@keyframes float { 50% { transform: translateY(-14px); } }
+
+.confetti { position: absolute; width: 12px; height: 12px; border-radius: 3px; transform: rotate(25deg); }
+.c1 { background: var(--gold-light); left: 2%;  top: 10px; }
+.c2 { background: var(--rose);       left: 92%; top: 20px; }
+.c3 { background: #fff;              left: 48%; top: 340px; }
+.c4 { background: var(--gold);       left: 10%; top: 350px; }
+
+/* Sections */
+.section { padding: 80px 6vw; }
+.section h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 800; margin-bottom: 10px; }
+.lead { color: var(--muted); max-width: 60ch; margin-bottom: 40px; }
+.dark { background: var(--plum); color: #fff; }
+.dark .lead { color: #d9cce6; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+.grid.three { margin-top: 32px; }
+
+/* Product cards */
+.card {
+  background: #fff;
+  border: 1px solid #e9e1f2;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.card h3 { font-size: 1.2rem; padding: 18px 20px 4px; }
+.card p { padding: 0 20px 22px; color: var(--muted); }
+.swatch { height: 180px; overflow: hidden; }
+.swatch img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.s-gold { background: #fbe9b0; }
+.s-rose { background: #fbd4de; }
+.s-plum { background: #e3d0f0; }
+.s-mint { background: #cdeee0; }
+.s-sky  { background: #d3e7fa; }
+
+/* Product selection and COD cart */
+.product-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 20px 20px;
+}
+.product-controls label { font-weight: 700; }
+.product-controls select, .product-controls input {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #cfc3dc;
+  border-radius: 10px;
+  background: var(--paper);
+}
+.product-price { color: var(--plum); font-weight: 700; }
+.product-status { min-height: 1.5em; color: var(--plum-soft); font-size: .9rem; }
+.product-controls .btn { width: 100%; }
+.cart-section { background: #f1e9fa; }
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: start;
+  gap: 24px;
+}
+.cart-panel {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e9e1f2;
+  border-radius: var(--radius);
+}
+.cart-items { list-style: none; }
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e9e1f2;
+}
+.cart-item-details p { color: var(--muted); font-size: .95rem; }
+.cart-item-controls { display: flex; align-items: center; gap: 8px; }
+.quantity-button, .remove-item {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid #cfc3dc;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--plum);
+}
+.quantity-button { width: 34px; height: 34px; font-size: 1.15rem; }
+.cart-item-quantity { min-width: 1.5em; text-align: center; font-weight: 700; }
+.remove-item { padding: 6px 9px; }
+.cart-summary {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px solid #e9e1f2;
+  font-size: 1.1rem;
+}
+.market-note { margin-top: 20px; color: var(--muted); font-size: .9rem; }
+.market-note a { color: var(--plum-soft); }
+.checkout-form h3 { font-family: "Fraunces", Georgia, serif; font-size: 1.35rem; }
+.checkout-form > p:first-of-type { color: var(--muted); }
+.checkout-form .btn:disabled { cursor: not-allowed; opacity: .55; }
+.checkout-status { color: var(--plum-soft); font-weight: 700; }
+
+/* Occasions */
+.occasions {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0 40px;
+}
+.occasions li {
+  padding: 20px 0;
+  border-top: 1px solid rgba(242, 201, 76, .45);
+}
+.occasions strong { display: block; font-family: "Fraunces", serif; font-size: 1.25rem; color: var(--gold-light); }
+.occasions span { color: #d9cce6; }
+
+/* Why us */
+.point { border-left: 4px solid var(--gold); padding-left: 20px; }
+.point h3 { font-size: 1.2rem; margin-bottom: 6px; }
+.point p { color: var(--muted); }
+
+/* Contact */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  background: #f1e9fa;
+}
+.contact address { font-style: normal; line-height: 1.9; }
+.form {
+  background: #fff;
+  padding: 30px;
+  border-radius: var(--radius);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.form label { font-weight: 700; margin-top: 10px; }
+.form input, .form select, .form textarea {
+  font: inherit;
+  padding: 11px 13px;
+  border: 1px solid #cfc3dc;
+  border-radius: 10px;
+  background: var(--paper);
+}
+.form .btn { margin-top: 18px; align-self: flex-start; }
+
+/* Footer */
+.site-footer {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding: 28px 6vw;
+  background: var(--plum);
+  color: #d9cce6;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .hero, .contact { grid-template-columns: 1fr; }
+  .cart-layout { grid-template-columns: 1fr; }
+  .hero { padding: 56px 6vw; }
+  .hero-art { height: 340px; }
+  .site-header nav a:not(.btn) { display: none; }
+  .site-header nav a.btn:not(.cart-link) { display: none; }
+  .site-header { gap: 10px; padding: 12px 4vw; }
+  .site-header nav { gap: 8px; }
+  .site-header nav .btn { padding: 8px 11px; font-size: .9rem; }
+  .logo { font-size: 1.15rem; }
+  .section { padding: 56px 6vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .balloon { animation: none; }
+}
+
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="#top">Golden <span>Enterprises</span></a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#occasions">Occasions</a>
+      <a href="#why">Why us</a>
+      <a href="#cart" class="btn btn-small cart-link">Cart <span id="cart-count" aria-live="polite">0</span></a>
+      <a href="#cart" class="btn btn-small">Order now</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Everything you need to make the party unforgettable.</h1>
+        <p>Balloons, backdrops, lights, banners and table décor for birthdays, weddings, baby showers and every celebration in between.</p>
+        <div class="hero-actions">
+          <a href="#shop" class="btn">Browse products</a>
+          <a href="#contact" class="btn btn-outline">Get a quote</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="balloon b1"></span>
+        <span class="balloon b2"></span>
+        <span class="balloon b3"></span>
+        <span class="balloon b4"></span>
+        <span class="balloon b5"></span>
+        <span class="balloon b6"></span>
+        <span class="confetti c1"></span>
+        <span class="confetti c2"></span>
+        <span class="confetti c3"></span>
+        <span class="confetti c4"></span>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="section" id="shop">
+      <h2>What we sell</h2>
+      <p class="lead">Everything is in stock and ready to pick up or ship, in single pieces or full party sets.</p>
+      <div class="grid">
+        <article class="card" data-product-id="balloons" data-product-name="Balloons">
+          <div class="swatch s-gold"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Colorful balloons at a celebration" loading="lazy" decoding="async"></div>
+          <h3>Balloons</h3><p>Choose a balloon type and quantity.</p>
+          <div class="product-controls">
+            <label for="balloon-type">Balloon type</label>
+            <select id="balloon-type" class="product-type" required>
+              <option value="" selected disabled>Choose a type</option>
+              <option value="latex-50" data-label="Latex balloon pack (50)" data-price="321" data-unit="pack of 50">Latex pack (50) — ₹321</option>
+              <option value="foil-6" data-label="Foil balloon pack (6)" data-price="199" data-unit="pack of 6">Foil pack (6) — ₹199</option>
+              <option value="number-1" data-label="Number foil balloon (1)" data-price="99" data-unit="each">Number foil (1) — ₹99</option>
+              <option value="chrome-10" data-label="Chrome balloon pack (10)" data-price="149" data-unit="pack of 10">Chrome pack (10) — ₹149</option>
+            </select>
+            <p class="product-price" aria-live="polite">Choose a type to see the price</p>
+            <label for="balloon-quantity">Quantity</label>
+            <input id="balloon-quantity" class="product-quantity" type="number" min="1" step="1" value="1" inputmode="numeric">
+            <button type="button" class="btn add-to-cart">Add to cart</button>
+            <p class="product-status" aria-live="polite"></p>
+          </div>
+        </article>
+        <article class="card" data-product-id="backdrops" data-product-name="Backdrops &amp; banners">
+          <div class="swatch s-rose"><img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Party backdrop and colorful decorations" loading="lazy" decoding="async"></div>
+          <h3>Backdrops &amp; banners</h3><p>Photo backdrops, happy birthday banners and fringe curtains.</p>
+          <div class="product-controls">
+            <label for="backdrops-type">Choose backdrop or banner</label>
+            <select id="backdrops-type" class="product-type" required>
+              <option value="" selected disabled>Choose a type</option>
+              <option value="photo-backdrop" data-label="Photo backdrop kit" data-price="499" data-unit="kit">Photo backdrop kit — ₹499</option>
+              <option value="birthday-banner" data-label="Birthday banner" data-price="99" data-unit="each">Birthday banner — ₹99</option>
+              <option value="fringe-curtain" data-label="Fringe curtain pair" data-price="149" data-unit="pair">Fringe curtain pair — ₹149</option>
+            </select>
+            <p class="product-price" aria-live="polite">Choose a type to see the price</p>
+            <label for="backdrops-quantity">Quantity</label><input id="backdrops-quantity" class="product-quantity" type="number" min="1" step="1" value="1" inputmode="numeric">
+            <button type="button" class="btn add-to-cart">Add to cart</button><p class="product-status" aria-live="polite"></p>
+          </div>
+        </article>
+        <article class="card" data-product-id="lights" data-product-name="Lights">
+          <div class="swatch s-plum"><img src="images/lights.jpg" alt="Illuminated happy birthday backdrop with balloons and party lights" loading="lazy" decoding="async"></div>
+          <h3>Lights</h3><p>Fairy lights, LED curtains and neon-style signs.</p>
+          <div class="product-controls">
+            <label for="lights-type">Choose lighting</label>
+            <select id="lights-type" class="product-type" required>
+              <option value="" selected disabled>Choose a type</option>
+              <option value="fairy-lights" data-label="Fairy light string" data-price="199" data-unit="set">Fairy light string — ₹199</option>
+              <option value="led-curtain" data-label="LED curtain lights" data-price="499" data-unit="set">LED curtain lights — ₹499</option>
+              <option value="neon-sign" data-label="Neon-style sign" data-price="799" data-unit="each">Neon-style sign — ₹799</option>
+            </select>
+            <p class="product-price" aria-live="polite">Choose a type to see the price</p>
+            <label for="lights-quantity">Quantity</label><input id="lights-quantity" class="product-quantity" type="number" min="1" step="1" value="1" inputmode="numeric">
+            <button type="button" class="btn add-to-cart">Add to cart</button><p class="product-status" aria-live="polite"></p>
+          </div>
+        </article>
+        <article class="card" data-product-id="table-decor" data-product-name="Table décor">
+          <div class="swatch s-mint"><img src="images/table-decor.jpg" alt="Elegant table setting with candles, flowers and dinnerware" loading="lazy" decoding="async"></div>
+          <h3>Table décor</h3><p>Tablecloths, plates, cups, centerpieces and cake toppers.</p>
+          <div class="product-controls">
+            <label for="table-decor-type">Choose table décor</label>
+            <select id="table-decor-type" class="product-type" required>
+              <option value="" selected disabled>Choose a type</option>
+              <option value="tablecloth" data-label="Decorative tablecloth" data-price="199" data-unit="each">Decorative tablecloth — ₹199</option>
+              <option value="tableware" data-label="Plates and cups set (10 guests)" data-price="249" data-unit="set">Plates and cups set (10 guests) — ₹249</option>
+              <option value="centerpiece" data-label="Table centerpiece" data-price="299" data-unit="each">Table centerpiece — ₹299</option>
+            </select>
+            <p class="product-price" aria-live="polite">Choose a type to see the price</p>
+            <label for="table-decor-quantity">Quantity</label><input id="table-decor-quantity" class="product-quantity" type="number" min="1" step="1" value="1" inputmode="numeric">
+            <button type="button" class="btn add-to-cart">Add to cart</button><p class="product-status" aria-live="polite"></p>
+          </div>
+        </article>
+        <article class="card" data-product-id="confetti" data-product-name="Confetti &amp; poppers">
+          <div class="swatch s-sky"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Confetti and decorations at a party" loading="lazy" decoding="async"></div>
+          <h3>Confetti &amp; poppers</h3><p>Party poppers, streamers, foil confetti and sparklers.</p>
+          <div class="product-controls">
+            <label for="confetti-type">Choose party effect</label>
+            <select id="confetti-type" class="product-type" required>
+              <option value="" selected disabled>Choose a type</option>
+              <option value="poppers" data-label="Party poppers (2)" data-price="99" data-unit="pack of 2">Party poppers (2) — ₹99</option>
+              <option value="foil-confetti" data-label="Foil confetti pack" data-price="79" data-unit="pack">Foil confetti pack — ₹79</option>
+              <option value="streamers" data-label="Crepe streamers pack" data-price="99" data-unit="pack">Crepe streamers pack — ₹99</option>
+              <option value="sparklers" data-label="Sparkler pack" data-price="149" data-unit="pack">Sparkler pack — ₹149</option>
+            </select>
+            <p class="product-price" aria-live="polite">Choose a type to see the price</p>
+            <label for="confetti-quantity">Quantity</label><input id="confetti-quantity" class="product-quantity" type="number" min="1" step="1" value="1" inputmode="numeric">
+            <button type="button" class="btn add-to-cart">Add to cart</button><p class="product-status" aria-live="polite"></p>
+          </div>
+        </article>
+        <article class="card" data-product-id="return-gifts" data-product-name="Return gifts">
+          <div class="swatch s-gold"><img src="images/return-gifts.jpg" alt="Small potted thank-you gifts wrapped with red ribbons" loading="lazy" decoding="async"></div>
+          <h3>Return gifts</h3><p>Goodie bags, small toys and gift wrap in bulk.</p>
+          <div class="product-controls">
+            <label for="return-gifts-type">Choose a return gift</label>
+            <select id="return-gifts-type" class="product-type" required>
+              <option value="" selected disabled>Choose a type</option>
+              <option value="goodie-bags" data-label="Goodie bags (pack of 5)" data-price="249" data-unit="pack of 5">Goodie bags (pack of 5) — ₹249</option>
+              <option value="toy-bundle" data-label="Small toy bundle (5)" data-price="199" data-unit="pack of 5">Small toy bundle (5) — ₹199</option>
+              <option value="gift-wrap" data-label="Gift wrap bundle" data-price="99" data-unit="bundle">Gift wrap bundle — ₹99</option>
+            </select>
+            <p class="product-price" aria-live="polite">Choose a type to see the price</p>
+            <label for="return-gifts-quantity">Quantity</label><input id="return-gifts-quantity" class="product-quantity" type="number" min="1" step="1" value="1" inputmode="numeric">
+            <button type="button" class="btn add-to-cart">Add to cart</button><p class="product-status" aria-live="polite"></p>
+          </div>
+        </article>
+        <article class="card" data-product-id="cake-decor" data-product-name="Candles &amp; cake toppers">
+          <div class="swatch s-rose"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Celebration cake decorated for a party" loading="lazy" decoding="async"></div>
+          <h3>Candles &amp; cake toppers</h3><p>Birthday candles, sparkler candles and cake decorations.</p>
+          <div class="product-controls">
+            <label for="cake-decor-type">Choose cake decoration</label>
+            <select id="cake-decor-type" class="product-type" required>
+              <option value="" selected disabled>Choose a type</option>
+              <option value="birthday-candles" data-label="Birthday candle set" data-price="49" data-unit="set">Birthday candle set — ₹49</option>
+              <option value="sparkler-candles" data-label="Sparkler candles (2)" data-price="99" data-unit="pair">Sparkler candles (2) — ₹99</option>
+              <option value="cake-topper" data-label="Decorative cake topper" data-price="99" data-unit="each">Decorative cake topper — ₹99</option>
+            </select>
+            <p class="product-price" aria-live="polite">Choose a type to see the price</p>
+            <label for="cake-decor-quantity">Quantity</label><input id="cake-decor-quantity" class="product-quantity" type="number" min="1" step="1" value="1" inputmode="numeric">
+            <button type="button" class="btn add-to-cart">Add to cart</button><p class="product-status" aria-live="polite"></p>
+          </div>
+        </article>
+        <article class="card" data-product-id="party-hats" data-product-name="Party hats &amp; masks">
+          <div class="swatch s-sky"><img src="images/party-hats.jpg" alt="Assorted black, white and gold party hats" loading="lazy" decoding="async"></div>
+          <h3>Party hats &amp; masks</h3><p>Bright hats, masks and wearables for guests of all ages.</p>
+          <div class="product-controls">
+            <label for="party-hats-type">Choose party wear</label>
+            <select id="party-hats-type" class="product-type" required>
+              <option value="" selected disabled>Choose a type</option>
+              <option value="hats" data-label="Party hats (pack of 6)" data-price="149" data-unit="pack of 6">Party hats (pack of 6) — ₹149</option>
+              <option value="masks" data-label="Paper masks (pack of 6)" data-price="99" data-unit="pack of 6">Paper masks (pack of 6) — ₹99</option>
+              <option value="hats-masks" data-label="Hats and masks (pack of 6)" data-price="199" data-unit="pack of 6">Hats and masks (pack of 6) — ₹199</option>
+            </select>
+            <p class="product-price" aria-live="polite">Choose a type to see the price</p>
+            <label for="party-hats-quantity">Quantity</label><input id="party-hats-quantity" class="product-quantity" type="number" min="1" step="1" value="1" inputmode="numeric">
+            <button type="button" class="btn add-to-cart">Add to cart</button><p class="product-status" aria-live="polite"></p>
+          </div>
+        </article>
+        <article class="card" data-product-id="streamers" data-product-name="Streamers &amp; ribbons">
+          <div class="swatch s-plum"><img src="https://images.unsplash.com/photo-1502635385003-ee1e6a1a742d?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Festive party setting with colorful decorations" loading="lazy" decoding="async"></div>
+          <h3>Streamers &amp; ribbons</h3><p>Crepe streamers, curling ribbon and hanging garlands.</p>
+          <div class="product-controls">
+            <label for="streamers-type">Choose a hanging decoration</label>
+            <select id="streamers-type" class="product-type" required>
+              <option value="" selected disabled>Choose a type</option>
+              <option value="crepe-streamers" data-label="Crepe streamer bundle" data-price="99" data-unit="bundle">Crepe streamer bundle — ₹99</option>
+              <option value="curling-ribbon" data-label="Curling ribbon roll" data-price="79" data-unit="roll">Curling ribbon roll — ₹79</option>
+              <option value="hanging-garland" data-label="Hanging garland set" data-price="149" data-unit="set">Hanging garland set — ₹149</option>
+            </select>
+            <p class="product-price" aria-live="polite">Choose a type to see the price</p>
+            <label for="streamers-quantity">Quantity</label><input id="streamers-quantity" class="product-quantity" type="number" min="1" step="1" value="1" inputmode="numeric">
+            <button type="button" class="btn add-to-cart">Add to cart</button><p class="product-status" aria-live="polite"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CART -->
+    <section class="section cart-section" id="cart">
+      <h2>Your cart</h2>
+      <p class="lead">Review your items and place a cash-on-delivery demo order.</p>
+      <div class="cart-layout">
+        <div class="cart-panel">
+          <p id="cart-empty">Your cart is empty. Add party items to get started.</p>
+          <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
+          <div class="cart-summary"><span>Items subtotal</span><strong id="cart-subtotal">₹0</strong></div>
+          <p class="market-note">
+            Indicative INR estimates based on marketplace listings; exact stock, local prices and delivery charges may vary.
+            Examples: <a href="https://www.firstcry.com/babyhug/babyhug-polka-dotted-party-balloons-pack-of-50-perfect-for-birthday-parties-celebrations-baby-showers-and-festive-decorations-high-quality-durable-latex-to-limit-leakage-of-the-balloons/9942459/product-detail" target="_blank" rel="noopener noreferrer">FirstCry 50-balloon pack</a>,
+            <a href="https://www.firstcry.com/puchku/puchku-big-size-animal-face-foil-balloons-for-jungle-theme-party-decoration-pack-of-6/22848690/product-detail" target="_blank" rel="noopener noreferrer">FirstCry foil pack of 6</a> and
+            <a href="https://www.flipkart.com/party-midlinkerz-solid-girl-pink-burgandy-birthday-kit-white-net-curtain-cloth-led-lights-balloon/p/itm2baaea011f549?pid=BLNGRBQMMSZFTHZQ&amp;marketplace=FLIPKART" target="_blank" rel="noopener noreferrer">Flipkart party kit</a>.
+            Demo checkout does not send an order or collect payment.
+          </p>
+        </div>
+        <form class="form checkout-form" id="checkout-form" autocomplete="off">
+          <h3>Cash on delivery</h3>
+          <p>COD only. This local demo will not send your details or place a real order.</p>
+          <label for="checkout-name">Your name</label>
+          <input id="checkout-name" type="text" autocomplete="off" required>
+          <label for="checkout-phone">Phone number</label>
+          <input id="checkout-phone" type="tel" autocomplete="off" required>
+          <label for="checkout-address">Delivery address</label>
+          <textarea id="checkout-address" rows="3" autocomplete="off" required></textarea>
+          <button type="submit" class="btn" id="place-order" disabled>Place COD demo order</button>
+          <p class="checkout-status" id="checkout-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- OCCASIONS -->
+    <section class="section dark" id="occasions">
+      <h2>Ready-made sets for every occasion</h2>
+      <p class="lead">Pick a set and everything arrives matched in colour and theme.</p>
+      <ul class="occasions">
+        <li><strong>Birthday</strong><span>Kids, teens and milestone birthdays</span></li>
+        <li><strong>Wedding &amp; engagement</strong><span>Stage, entrance and table styling</span></li>
+        <li><strong>Baby shower</strong><span>Boy, girl and gender-reveal themes</span></li>
+        <li><strong>Anniversary</strong><span>Romantic lights and flower décor</span></li>
+        <li><strong>Festivals</strong><span>Diwali, Christmas, New Year and more</span></li>
+        <li><strong>Corporate events</strong><span>Branded banners and stage décor</span></li>
+      </ul>
+    </section>
+
+    <!-- WHY US -->
+    <section class="section" id="why">
+      <h2>Why choose Golden Enterprises</h2>
+      <div class="grid three">
+        <div class="point"><h3>Wholesale and retail prices</h3><p>Buy one pack or a hundred. Bulk orders get better rates.</p></div>
+        <div class="point"><h3>Quality you can check</h3><p>Every item is inspected before it is packed.</p></div>
+        <div class="point"><h3>Help with planning</h3><p>Tell us your budget and theme and we will suggest a full set.</p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="contact-info">
+        <h2>Tell us about your party</h2>
+        <p class="lead">Send your date, theme and budget. We reply with a quote.</p>
+        <address>
+          <strong>Golden Enterprises</strong><br>
+          Osmangunj, opposite Pote Complex, 500012<br>
+          Phone: <a href="tel:+918309546425">8309546425</a><br>
+          Email: <a href="mailto:mohdfaisal281206@gmail.com">mohdfaisal281206@gmail.com</a><br>
+          Open Mon-Sat, 10:00 am to 9:00 pm
+        </address>
+      </div>
+      <form class="form" action="#" method="post">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" required>
+        <label for="phone">Phone number</label>
+        <input id="phone" name="phone" type="tel" required>
+        <label for="occasion">Occasion</label>
+        <select id="occasion" name="occasion">
+          <option>Birthday</option><option>Wedding or engagement</option><option>Baby shower</option><option>Anniversary</option><option>Festival</option><option>Corporate event</option><option>Other</option>
+        </select>
+        <label for="msg">What do you need?</label>
+        <textarea id="msg" name="message" rows="4"></textarea>
+        <button type="submit" class="btn">Send request</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="logo">Golden <span>Enterprises</span></p>
+    <p>&copy; 2026 Golden Enterprises. All rights reserved.</p>
+  </footer>
+
+  <script>
+"use strict";
+
+const money = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  maximumFractionDigits: 0
+});
+
+const cart = new Map();
+const productGrid = document.querySelector("#shop .grid");
+const cartItems = document.getElementById("cart-items");
+const cartEmpty = document.getElementById("cart-empty");
+const cartCount = document.getElementById("cart-count");
+const cartSubtotal = document.getElementById("cart-subtotal");
+const checkoutForm = document.getElementById("checkout-form");
+const checkoutStatus = document.getElementById("checkout-status");
+const placeOrderButton = document.getElementById("place-order");
+
+function formatPrice(amount) {
+  return money.format(amount);
+}
+
+function renderCart() {
+  cartItems.replaceChildren();
+
+  let itemCount = 0;
+  let subtotal = 0;
+
+  for (const [key, item] of cart) {
+    itemCount += item.quantity;
+    subtotal += item.price * item.quantity;
+
+    const row = document.createElement("li");
+    row.className = "cart-item";
+
+    const details = document.createElement("div");
+    details.className = "cart-item-details";
+
+    const name = document.createElement("strong");
+    name.textContent = item.name;
+
+    const price = document.createElement("p");
+    price.textContent = `${formatPrice(item.price)} / ${item.unit}`;
+    details.append(name, price);
+
+    const controls = document.createElement("div");
+    controls.className = "cart-item-controls";
+
+    const decrease = document.createElement("button");
+    decrease.type = "button";
+    decrease.className = "quantity-button";
+    decrease.dataset.action = "decrease";
+    decrease.dataset.key = key;
+    decrease.setAttribute("aria-label", `Remove one ${item.name}`);
+    decrease.textContent = "−";
+
+    const quantity = document.createElement("span");
+    quantity.className = "cart-item-quantity";
+    quantity.textContent = String(item.quantity);
+    quantity.setAttribute("aria-label", `Quantity ${item.quantity}`);
+
+    const increase = document.createElement("button");
+    increase.type = "button";
+    increase.className = "quantity-button";
+    increase.dataset.action = "increase";
+    increase.dataset.key = key;
+    increase.setAttribute("aria-label", `Add one ${item.name}`);
+    increase.textContent = "+";
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-item";
+    remove.dataset.action = "remove";
+    remove.dataset.key = key;
+    remove.textContent = "Remove";
+
+    controls.append(decrease, quantity, increase, remove);
+    row.append(details, controls);
+    cartItems.append(row);
+  }
+
+  cartCount.textContent = String(itemCount);
+  cartEmpty.hidden = cart.size > 0;
+  cartItems.hidden = cart.size === 0;
+  cartSubtotal.textContent = formatPrice(subtotal);
+  placeOrderButton.disabled = cart.size === 0;
+}
+
+productGrid.addEventListener("change", (event) => {
+  if (!event.target.matches(".product-type")) {
+    return;
+  }
+
+  const card = event.target.closest(".card");
+  const priceLabel = card.querySelector(".product-price");
+  const option = event.target.selectedOptions[0];
+
+  priceLabel.textContent = event.target.value
+    ? `${formatPrice(Number(option.dataset.price))} / ${option.dataset.unit}`
+    : "Choose a type to see the price";
+});
+
+productGrid.addEventListener("click", (event) => {
+  const addButton = event.target.closest(".add-to-cart");
+  if (!addButton) {
+    return;
+  }
+
+  const card = addButton.closest(".card");
+  const status = card.querySelector(".product-status");
+  const quantityInput = card.querySelector(".product-quantity");
+  const quantity = Number(quantityInput.value);
+  status.textContent = "";
+
+  if (!Number.isSafeInteger(quantity) || quantity < 1) {
+    status.textContent = "Enter a whole quantity of at least 1.";
+    quantityInput.focus();
+    return;
+  }
+
+  const productSelect = card.querySelector(".product-type");
+  if (!productSelect) {
+    status.textContent = "This item has no available types.";
+    return;
+  }
+
+  if (!productSelect.value) {
+    status.textContent = "Choose an item type first.";
+    productSelect.focus();
+    return;
+  }
+
+  const option = productSelect.selectedOptions[0];
+  const key = `${card.dataset.productId}:${productSelect.value}`;
+  const name = `${card.dataset.productName} — ${option.dataset.label}`;
+  const price = Number(option.dataset.price);
+  const unit = option.dataset.unit;
+
+  if (!Number.isSafeInteger(price) || price < 0 || !name || !unit) {
+    status.textContent = "This item is missing valid product details.";
+    return;
+  }
+
+  const existingItem = cart.get(key);
+  if (existingItem) {
+    existingItem.quantity += quantity;
+  } else {
+    cart.set(key, { name, price, unit, quantity });
+  }
+
+  status.textContent = `Added ${quantity} × ${name} to your cart.`;
+  checkoutStatus.textContent = "";
+  renderCart();
+});
+
+cartItems.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) {
+    return;
+  }
+
+  const button = event.target.closest("button[data-action]");
+  if (!button) {
+    return;
+  }
+
+  const item = cart.get(button.dataset.key);
+  if (!item) {
+    return;
+  }
+
+  if (button.dataset.action === "increase") {
+    item.quantity += 1;
+  } else if (button.dataset.action === "decrease") {
+    item.quantity -= 1;
+    if (item.quantity <= 0) {
+      cart.delete(button.dataset.key);
+    }
+  } else if (button.dataset.action === "remove") {
+    cart.delete(button.dataset.key);
+  }
+
+  checkoutStatus.textContent = "";
+  renderCart();
+});
+
+checkoutForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  if (cart.size === 0) {
+    checkoutStatus.textContent = "Add at least one item before checkout.";
+    return;
+  }
+
+  const subtotal = Array.from(cart.values())
+    .reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const orderNumber = `DEMO-${Date.now().toString(36).toUpperCase()}`;
+
+  checkoutStatus.textContent = `Demo COD order ${orderNumber} created for ${formatPrice(subtotal)}. No order was sent and no payment was collected.`;
+  cart.clear();
+  checkoutForm.reset();
+  renderCart();
+});
+
+renderCart();
+
+  </script>
+</body>
+</html>
